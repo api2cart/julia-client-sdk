@@ -6,20 +6,24 @@
 
     OrderShipmentAdd200ResponseResult(;
         shipment_id=nothing,
+        additional_fields=nothing,
     )
 
     - shipment_id::String
+    - additional_fields::Any
 """
 Base.@kwdef mutable struct OrderShipmentAdd200ResponseResult <: OpenAPI.APIModel
     shipment_id::Union{Nothing, String} = nothing
+    additional_fields::Union{Nothing, Any} = nothing
 
-    function OrderShipmentAdd200ResponseResult(shipment_id, )
+    function OrderShipmentAdd200ResponseResult(shipment_id, additional_fields, )
         OpenAPI.validate_property(OrderShipmentAdd200ResponseResult, Symbol("shipment_id"), shipment_id)
-        return new(shipment_id, )
+        OpenAPI.validate_property(OrderShipmentAdd200ResponseResult, Symbol("additional_fields"), additional_fields)
+        return new(shipment_id, additional_fields, )
     end
 end # type OrderShipmentAdd200ResponseResult
 
-const _property_types_OrderShipmentAdd200ResponseResult = Dict{Symbol,String}(Symbol("shipment_id")=>"String", )
+const _property_types_OrderShipmentAdd200ResponseResult = Dict{Symbol,String}(Symbol("shipment_id")=>"String", Symbol("additional_fields")=>"Any", )
 OpenAPI.property_type(::Type{ OrderShipmentAdd200ResponseResult }, name::Symbol) = Union{Nothing,eval(Base.Meta.parse(_property_types_OrderShipmentAdd200ResponseResult[name]))}
 
 function check_required(o::OrderShipmentAdd200ResponseResult)
@@ -27,5 +31,6 @@ function check_required(o::OrderShipmentAdd200ResponseResult)
 end
 
 function OpenAPI.validate_property(::Type{ OrderShipmentAdd200ResponseResult }, name::Symbol, val)
+
 
 end

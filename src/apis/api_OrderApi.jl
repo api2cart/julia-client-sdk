@@ -342,6 +342,55 @@ function order_invoice_add(_api::OrderApi, response_stream::Channel, order_invoi
     return OpenAPI.Clients.exec(_ctx, response_stream)
 end
 
+const _returntypes_order_invoice_list_OrderApi = Dict{Regex,Type}(
+    Regex("^" * replace("200", "x"=>".") * "\$") => ModelResponseOrderInvoiceList,
+)
+
+function _oacinternal_order_invoice_list(_api::OrderApi; count=nothing, page_cursor=nothing, order_ids=nothing, ids=nothing, store_id=nothing, created_from=nothing, created_to=nothing, modified_from=nothing, modified_to=nothing, response_fields=nothing, _mediaType=nothing)
+    _ctx = OpenAPI.Clients.Ctx(_api.client, "GET", _returntypes_order_invoice_list_OrderApi, "/order.invoice.list.json", ["StoreKeyAuth", "ApiKeyAuth", ])
+    OpenAPI.Clients.set_param(_ctx.query, "count", count; style="form", is_explode=true)  # type Int64
+    OpenAPI.Clients.set_param(_ctx.query, "page_cursor", page_cursor; style="form", is_explode=true)  # type String
+    OpenAPI.Clients.set_param(_ctx.query, "order_ids", order_ids; style="form", is_explode=true)  # type String
+    OpenAPI.Clients.set_param(_ctx.query, "ids", ids; style="form", is_explode=true)  # type String
+    OpenAPI.Clients.set_param(_ctx.query, "store_id", store_id; style="form", is_explode=true)  # type String
+    OpenAPI.Clients.set_param(_ctx.query, "created_from", created_from; style="form", is_explode=true)  # type String
+    OpenAPI.Clients.set_param(_ctx.query, "created_to", created_to; style="form", is_explode=true)  # type String
+    OpenAPI.Clients.set_param(_ctx.query, "modified_from", modified_from; style="form", is_explode=true)  # type String
+    OpenAPI.Clients.set_param(_ctx.query, "modified_to", modified_to; style="form", is_explode=true)  # type String
+    OpenAPI.Clients.set_param(_ctx.query, "response_fields", response_fields; style="form", is_explode=true)  # type String
+    OpenAPI.Clients.set_header_accept(_ctx, ["application/json", ])
+    OpenAPI.Clients.set_header_content_type(_ctx, (_mediaType === nothing) ? [] : [_mediaType])
+    return _ctx
+end
+
+@doc raw"""order.invoice.list
+
+Get list of invoices the store issued for orders. Only the invoices of one store are returned, also when filtered by order_ids or ids: the store given in store_id, or the default store when store_id is not given.
+
+Params:
+- count::Int64
+- page_cursor::String
+- order_ids::String
+- ids::String
+- store_id::String
+- created_from::String
+- created_to::String
+- modified_from::String
+- modified_to::String
+- response_fields::String
+
+Return: ModelResponseOrderInvoiceList, OpenAPI.Clients.ApiResponse
+"""
+function order_invoice_list(_api::OrderApi; count=nothing, page_cursor=nothing, order_ids=nothing, ids=nothing, store_id=nothing, created_from=nothing, created_to=nothing, modified_from=nothing, modified_to=nothing, response_fields=nothing, _mediaType=nothing)
+    _ctx = _oacinternal_order_invoice_list(_api; count=count, page_cursor=page_cursor, order_ids=order_ids, ids=ids, store_id=store_id, created_from=created_from, created_to=created_to, modified_from=modified_from, modified_to=modified_to, response_fields=response_fields, _mediaType=_mediaType)
+    return OpenAPI.Clients.exec(_ctx)
+end
+
+function order_invoice_list(_api::OrderApi, response_stream::Channel; count=nothing, page_cursor=nothing, order_ids=nothing, ids=nothing, store_id=nothing, created_from=nothing, created_to=nothing, modified_from=nothing, modified_to=nothing, response_fields=nothing, _mediaType=nothing)
+    _ctx = _oacinternal_order_invoice_list(_api; count=count, page_cursor=page_cursor, order_ids=order_ids, ids=ids, store_id=store_id, created_from=created_from, created_to=created_to, modified_from=modified_from, modified_to=modified_to, response_fields=response_fields, _mediaType=_mediaType)
+    return OpenAPI.Clients.exec(_ctx, response_stream)
+end
+
 const _returntypes_order_list_OrderApi = Dict{Regex,Type}(
     Regex("^" * replace("200", "x"=>".") * "\$") => ModelResponseOrderList,
 )
@@ -1085,6 +1134,7 @@ export order_financial_status_list
 export order_fulfillment_status_list
 export order_info
 export order_invoice_add
+export order_invoice_list
 export order_list
 export order_preestimate_shipping_list
 export order_refund_add

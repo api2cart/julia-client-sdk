@@ -12,6 +12,7 @@ Method | HTTP request | Description
 [**order_fulfillment_status_list**](OrderApi.md#order_fulfillment_status_list) | **GET** /order.fulfillment_status.list.json | order.fulfillment_status.list
 [**order_info**](OrderApi.md#order_info) | **GET** /order.info.json | order.info
 [**order_invoice_add**](OrderApi.md#order_invoice_add) | **POST** /order.invoice.add.json | order.invoice.add
+[**order_invoice_list**](OrderApi.md#order_invoice_list) | **GET** /order.invoice.list.json | order.invoice.list
 [**order_list**](OrderApi.md#order_list) | **GET** /order.list.json | order.list
 [**order_preestimate_shipping_list**](OrderApi.md#order_preestimate_shipping_list) | **POST** /order.preestimate_shipping.list.json | order.preestimate_shipping.list
 [**order_refund_add**](OrderApi.md#order_refund_add) | **POST** /order.refund.add.json | order.refund.add
@@ -328,6 +329,50 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+# **order_invoice_list**
+> order_invoice_list(_api::OrderApi; count=nothing, page_cursor=nothing, order_ids=nothing, ids=nothing, store_id=nothing, created_from=nothing, created_to=nothing, modified_from=nothing, modified_to=nothing, response_fields=nothing, _mediaType=nothing) -> ModelResponseOrderInvoiceList, OpenAPI.Clients.ApiResponse <br/>
+> order_invoice_list(_api::OrderApi, response_stream::Channel; count=nothing, page_cursor=nothing, order_ids=nothing, ids=nothing, store_id=nothing, created_from=nothing, created_to=nothing, modified_from=nothing, modified_to=nothing, response_fields=nothing, _mediaType=nothing) -> Channel{ ModelResponseOrderInvoiceList }, OpenAPI.Clients.ApiResponse
+
+order.invoice.list
+
+Get list of invoices the store issued for orders. Only the invoices of one store are returned, also when filtered by order_ids or ids: the store given in store_id, or the default store when store_id is not given.
+
+### Required Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **_api** | **OrderApi** | API context | 
+
+### Optional Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **count** | **Int64** | This parameter sets the entity amount that has to be retrieved. Max allowed count&#x3D;250 | [default to 10]
+ **page_cursor** | **String** | Used to retrieve entities via cursor-based pagination (it can&#39;t be used with any other filtering parameter) | [default to nothing]
+ **order_ids** | **String** | Retrieves invoices of the orders specified by order ids | [default to nothing]
+ **ids** | **String** | Retrieves invoices specified by ids | [default to nothing]
+ **store_id** | **String** | Retrieves invoices of the store specified by store id. The default store is taken when not specified | [default to nothing]
+ **created_from** | **String** | Retrieve entities from their creation date | [default to nothing]
+ **created_to** | **String** | Retrieve entities to their creation date | [default to nothing]
+ **modified_from** | **String** | Retrieve entities from their modification date | [default to nothing]
+ **modified_to** | **String** | Retrieve entities to their modification date | [default to nothing]
+ **response_fields** | **String** | Set this parameter to choose which entity fields to retrieve. Use comma-separated field names in curly braces, nested to match the response structure, e.g. {result{product{id,name}}}. The wildcard * returns every field at a level: {*} gives the whole response, {result{product{*}}} all product fields. | [default to &quot;{return_code,return_message,pagination,result}&quot;]
+
+### Return type
+
+[**ModelResponseOrderInvoiceList**](ModelResponseOrderInvoiceList.md)
+
+### Authorization
+
+[StoreKeyAuth](../README.md#StoreKeyAuth), [ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)

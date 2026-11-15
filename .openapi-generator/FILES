@@ -175,6 +175,7 @@ docs/ModelResponseOrderAbandonedList.md
 docs/ModelResponseOrderCount.md
 docs/ModelResponseOrderFinancialStatusList.md
 docs/ModelResponseOrderFulfillmentStatusList.md
+docs/ModelResponseOrderInvoiceList.md
 docs/ModelResponseOrderList.md
 docs/ModelResponseOrderPreestimateShippingList.md
 docs/ModelResponseOrderShipmentEventList.md
@@ -223,7 +224,11 @@ docs/OrderCalculateShippingRate.md
 docs/OrderCalculateSubtotal.md
 docs/OrderCalculateTax.md
 docs/OrderInfo200Response.md
+docs/OrderInvoice.md
 docs/OrderInvoiceAdd.md
+docs/OrderInvoiceComment.md
+docs/OrderInvoiceItem.md
+docs/OrderInvoiceTotals.md
 docs/OrderItem.md
 docs/OrderItemOption.md
 docs/OrderPaymentMethod.md
@@ -412,6 +417,7 @@ docs/ResponseOrderAbandonedListResult.md
 docs/ResponseOrderCountResult.md
 docs/ResponseOrderFinancialStatusListResult.md
 docs/ResponseOrderFulfillmentStatusListResult.md
+docs/ResponseOrderInvoiceListResult.md
 docs/ResponseOrderListResult.md
 docs/ResponseOrderPreestimateShippingListResult.md
 docs/ResponseOrderShipmentEventListResult.md
@@ -654,6 +660,7 @@ src/models/model_ModelResponseOrderAbandonedList.jl
 src/models/model_ModelResponseOrderCount.jl
 src/models/model_ModelResponseOrderFinancialStatusList.jl
 src/models/model_ModelResponseOrderFulfillmentStatusList.jl
+src/models/model_ModelResponseOrderInvoiceList.jl
 src/models/model_ModelResponseOrderList.jl
 src/models/model_ModelResponseOrderPreestimateShippingList.jl
 src/models/model_ModelResponseOrderShipmentEventList.jl
@@ -701,7 +708,11 @@ src/models/model_OrderCalculateShippingRate.jl
 src/models/model_OrderCalculateSubtotal.jl
 src/models/model_OrderCalculateTax.jl
 src/models/model_OrderInfo200Response.jl
+src/models/model_OrderInvoice.jl
 src/models/model_OrderInvoiceAdd.jl
+src/models/model_OrderInvoiceComment.jl
+src/models/model_OrderInvoiceItem.jl
+src/models/model_OrderInvoiceTotals.jl
 src/models/model_OrderItem.jl
 src/models/model_OrderItemOption.jl
 src/models/model_OrderPaymentMethod.jl
@@ -889,6 +900,7 @@ src/models/model_ResponseOrderAbandonedListResult.jl
 src/models/model_ResponseOrderCountResult.jl
 src/models/model_ResponseOrderFinancialStatusListResult.jl
 src/models/model_ResponseOrderFulfillmentStatusListResult.jl
+src/models/model_ResponseOrderInvoiceListResult.jl
 src/models/model_ResponseOrderListResult.jl
 src/models/model_ResponseOrderPreestimateShippingListResult.jl
 src/models/model_ResponseOrderShipmentEventListResult.jl
