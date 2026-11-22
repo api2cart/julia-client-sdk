@@ -226,6 +226,7 @@ docs/OrderCalculateTax.md
 docs/OrderInfo200Response.md
 docs/OrderInvoice.md
 docs/OrderInvoiceAdd.md
+docs/OrderInvoiceAddItemsInner.md
 docs/OrderInvoiceComment.md
 docs/OrderInvoiceItem.md
 docs/OrderInvoiceTotals.md
@@ -710,6 +711,7 @@ src/models/model_OrderCalculateTax.jl
 src/models/model_OrderInfo200Response.jl
 src/models/model_OrderInvoice.jl
 src/models/model_OrderInvoiceAdd.jl
+src/models/model_OrderInvoiceAddItemsInner.jl
 src/models/model_OrderInvoiceComment.jl
 src/models/model_OrderInvoiceItem.jl
 src/models/model_OrderInvoiceTotals.jl

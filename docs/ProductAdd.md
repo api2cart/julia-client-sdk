@@ -121,6 +121,7 @@ Name | Type | Description | Notes
 **best_offer** | [***ProductAddBestOffer**](ProductAddBestOffer.md) |  | [optional] [default to nothing]
 **production_partner_ids** | **String** | Defines product&#39;s production partner ids that has to be added | [optional] [default to nothing]
 **marketplace_item_properties** | **String** | String containing the JSON representation of the supplied data | [optional] [default to nothing]
+**economic_operator_id** | **String** | The ID of the economic operator (the manufacturer, importer or another party responsible for the product in the EU) to link to the offer: the &#x60;id&#x60; field of an item in additional_fields.economic_operators, which the cart.info method returns when called with api_version 1.1 or higher and additional_fields in params. If omitted, the first economic operator with the VALID status is linked, in the order the store returns them, so pass the ID explicitly when there are several economic operators. If there is none, the offer is created without an economic operator and the response contains a warning. If the passed economic operator does not have the VALID status, it is linked anyway and the response contains a warning. | [optional] [default to nothing]
 **clear_cache** | **Bool** | Is cache clear required | [optional] [default to true]
 **viewed_count** | **Int64** | Specifies the number of product&#39;s reviews | [optional] [default to 0]
 **ordered_count** | **Int64** | Defines how many times the product was ordered | [optional] [default to 0]

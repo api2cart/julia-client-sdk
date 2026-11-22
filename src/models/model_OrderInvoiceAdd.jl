@@ -6,8 +6,13 @@
 
     OrderInvoiceAdd(;
         order_id=nothing,
-        shipment_id=nothing,
         store_id=nothing,
+        items=nothing,
+        comment=nothing,
+        send_notifications=false,
+        is_online=true,
+        order_status=nothing,
+        shipment_id=nothing,
         number=nothing,
         document_type="invoice",
         transaction_id=nothing,
@@ -18,9 +23,14 @@
         idempotency_key=nothing,
     )
 
-    - order_id::String : Defines the order the document is uploaded for
-    - shipment_id::String : Defines the shipment of the order the document is for. Required when the order was shipped in several shipments
+    - order_id::String : Defines the order to invoice
     - store_id::String : Defines the store of the order. The store of the order is taken when not specified
+    - items::Vector{OrderInvoiceAddItemsInner} : Defines the items of the order to invoice and their quantities. Everything not invoiced yet is invoiced when not specified
+    - comment::String : Defines the comment of the invoice
+    - send_notifications::Bool : Send the invoice to the customer by email
+    - is_online::Bool : Defines whether the invoice captures the payment online, through the payment method, when the method supports it. The payment is captured offline when false
+    - order_status::String : Defines the order status that creates the invoice. Only a status that creates an invoice is accepted. The status of an accepted payment is taken when not specified
+    - shipment_id::String : Defines the shipment of the order the document is for. Required when the order was shipped in several shipments
     - number::String : Defines the number of the invoice or credit note as printed on the document
     - document_type::String : Defines whether the document is an invoice or a credit note for a refund or return
     - transaction_id::String : Defines the refund or return transaction the credit note is issued for. Required when document_type is credit_note
@@ -32,8 +42,13 @@
 """
 Base.@kwdef mutable struct OrderInvoiceAdd <: OpenAPI.APIModel
     order_id::Union{Nothing, String} = nothing
-    shipment_id::Union{Nothing, String} = nothing
     store_id::Union{Nothing, String} = nothing
+    items::Union{Nothing, Vector} = nothing # spec type: Union{ Nothing, Vector{OrderInvoiceAddItemsInner} }
+    comment::Union{Nothing, String} = nothing
+    send_notifications::Union{Nothing, Bool} = false
+    is_online::Union{Nothing, Bool} = true
+    order_status::Union{Nothing, String} = nothing
+    shipment_id::Union{Nothing, String} = nothing
     number::Union{Nothing, String} = nothing
     document_type::Union{Nothing, String} = "invoice"
     transaction_id::Union{Nothing, String} = nothing
@@ -43,10 +58,15 @@ Base.@kwdef mutable struct OrderInvoiceAdd <: OpenAPI.APIModel
     content::Union{Nothing, String} = nothing
     idempotency_key::Union{Nothing, String} = nothing
 
-    function OrderInvoiceAdd(order_id, shipment_id, store_id, number, document_type, transaction_id, total_price, tax_price, url, content, idempotency_key, )
+    function OrderInvoiceAdd(order_id, store_id, items, comment, send_notifications, is_online, order_status, shipment_id, number, document_type, transaction_id, total_price, tax_price, url, content, idempotency_key, )
         OpenAPI.validate_property(OrderInvoiceAdd, Symbol("order_id"), order_id)
-        OpenAPI.validate_property(OrderInvoiceAdd, Symbol("shipment_id"), shipment_id)
         OpenAPI.validate_property(OrderInvoiceAdd, Symbol("store_id"), store_id)
+        OpenAPI.validate_property(OrderInvoiceAdd, Symbol("items"), items)
+        OpenAPI.validate_property(OrderInvoiceAdd, Symbol("comment"), comment)
+        OpenAPI.validate_property(OrderInvoiceAdd, Symbol("send_notifications"), send_notifications)
+        OpenAPI.validate_property(OrderInvoiceAdd, Symbol("is_online"), is_online)
+        OpenAPI.validate_property(OrderInvoiceAdd, Symbol("order_status"), order_status)
+        OpenAPI.validate_property(OrderInvoiceAdd, Symbol("shipment_id"), shipment_id)
         OpenAPI.validate_property(OrderInvoiceAdd, Symbol("number"), number)
         OpenAPI.validate_property(OrderInvoiceAdd, Symbol("document_type"), document_type)
         OpenAPI.validate_property(OrderInvoiceAdd, Symbol("transaction_id"), transaction_id)
@@ -55,19 +75,23 @@ Base.@kwdef mutable struct OrderInvoiceAdd <: OpenAPI.APIModel
         OpenAPI.validate_property(OrderInvoiceAdd, Symbol("url"), url)
         OpenAPI.validate_property(OrderInvoiceAdd, Symbol("content"), content)
         OpenAPI.validate_property(OrderInvoiceAdd, Symbol("idempotency_key"), idempotency_key)
-        return new(order_id, shipment_id, store_id, number, document_type, transaction_id, total_price, tax_price, url, content, idempotency_key, )
+        return new(order_id, store_id, items, comment, send_notifications, is_online, order_status, shipment_id, number, document_type, transaction_id, total_price, tax_price, url, content, idempotency_key, )
     end
 end # type OrderInvoiceAdd
 
-const _property_types_OrderInvoiceAdd = Dict{Symbol,String}(Symbol("order_id")=>"String", Symbol("shipment_id")=>"String", Symbol("store_id")=>"String", Symbol("number")=>"String", Symbol("document_type")=>"String", Symbol("transaction_id")=>"String", Symbol("total_price")=>"Float64", Symbol("tax_price")=>"Float64", Symbol("url")=>"String", Symbol("content")=>"String", Symbol("idempotency_key")=>"String", )
+const _property_types_OrderInvoiceAdd = Dict{Symbol,String}(Symbol("order_id")=>"String", Symbol("store_id")=>"String", Symbol("items")=>"Vector{OrderInvoiceAddItemsInner}", Symbol("comment")=>"String", Symbol("send_notifications")=>"Bool", Symbol("is_online")=>"Bool", Symbol("order_status")=>"String", Symbol("shipment_id")=>"String", Symbol("number")=>"String", Symbol("document_type")=>"String", Symbol("transaction_id")=>"String", Symbol("total_price")=>"Float64", Symbol("tax_price")=>"Float64", Symbol("url")=>"String", Symbol("content")=>"String", Symbol("idempotency_key")=>"String", )
 OpenAPI.property_type(::Type{ OrderInvoiceAdd }, name::Symbol) = Union{Nothing,eval(Base.Meta.parse(_property_types_OrderInvoiceAdd[name]))}
 
 function check_required(o::OrderInvoiceAdd)
-    o.number === nothing && (return false)
     true
 end
 
 function OpenAPI.validate_property(::Type{ OrderInvoiceAdd }, name::Symbol, val)
+
+
+
+
+
 
 
 
